@@ -4,8 +4,28 @@ A full-stack team task management web application with role-based access control
 
 ## Live Demo
 
-- **Live URL:** _(Deploy to Railway and add your URL here)_
-- **GitHub Repo:** _(Add your repository URL here)_
+- **Live URL:** _(Deploy to Railway — see [DEPLOY.md](./DEPLOY.md))_
+- **GitHub Repo:** _(Push this folder to GitHub — git repo initialized locally)_
+
+### Quick start (already set up on your machine)
+
+Node.js was installed and dependencies built. Local env files exist at `backend/.env` and `frontend/.env`.
+
+```powershell
+cd c:\Users\shiva\OneDrive\Desktop\team-task-manager
+.\scripts\start-dev.ps1
+```
+
+Or manually after MongoDB is running:
+
+```powershell
+cd backend
+npm run seed
+npm run dev
+# new terminal
+cd frontend
+npm run dev
+```
 
 ## Features
 
