@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install backend
+        run: npm install
+        working-directory: backend
+
+      - name: Install frontend
+        run: npm install
+        working-directory: frontend
+
+      - name: Build frontend
+        run: npm run build
+        working-directory: frontend
+
+      - name: Seed and smoke test API
+        env:
+          MONGO_URI: mongodb://127.0.0.1:27017/team-task-manager-test
+          JWT_SECRET: ci_test_secret
+          NODE_ENV: test
+        run: |
+          npm run seed
+          node -e "
+            const http = require('http');
+            const { spawn } = require('child_process');
+            const srv = spawn('node', ['server.js'], { cwd: 'backend', stdio: 'inherit', env: process.env });
+            setTimeout(() => {
+              http.get('http://127.0.0.1:5000/api/health', (res) => {
+                let d = '';
+                res.on('data', c => d += c);
+                res.on('end', () => {
+                  console.log(d);
+                  srv.kill();
+                  process.exit(res.statusCode === 200 ? 0 : 1);
+                });
+              }).on('error', () => { srv.kill(); process.exit(1); });
+            }, 3000);
+          "
