@@ -4,8 +4,9 @@ A full-stack team task management web application with role-based access control
 
 ## Live Demo
 
-- **Live URL:** _(Deploy to Railway — see [DEPLOY.md](./DEPLOY.md))_
-- **GitHub Repo:** _(Push this folder to GitHub — git repo initialized locally)_
+- **Live URL (local tunnel):** https://quiet-snakes-jump.loca.lt  
+  _(Run `scripts/start-live.ps1` to start; tunnel URL changes each session. For assessment use Railway — [DEPLOY.md](./DEPLOY.md))_
+- **GitHub Repo:** _(Run `gh auth login` then `scripts/push-github.ps1`)_
 
 ### Quick start (already set up on your machine)
 
